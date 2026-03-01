@@ -1,0 +1,96 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="admin.master.cs" Inherits="Admin_admin" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <title>Admin Dashboard</title>
+
+    <!-- Link to the external CSS file -->
+    <link rel="stylesheet" type="text/css" href="styles.css" />
+
+    <!-- Add Font Awesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- ContentPlaceHolder for page-specific head content (like styles and scripts) -->
+    <asp:ContentPlaceHolder id="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+    <!-- Add JavaScript for dropdown toggle -->
+    <script type="text/javascript">
+        function toggleDropdown() {
+            var dropdownContent = document.getElementById("courseDropdown");
+            dropdownContent.classList.toggle("show");
+        }
+    </script>
+
+    <!-- Inline styling for card text color -->
+    <style>
+        /* Change the text color for all card titles */
+        .card h3 {
+            color: #FF5733;  /* Example: Change text color to orange-red */
+        }
+    </style>
+
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- Logo Section -->
+            <asp:Image ID="Image1" runat="server" ImageUrl="~/images/logo.jpg" Width="100px" />
+            
+            <!-- Admin Title -->
+            <p>Admin</p>
+
+            <!-- Navigation Links -->
+            <a href="home.aspx" class="sidebar-link"><i class="fas fa-home"></i> Home</a>
+
+            <a href="Student.aspx" class="sidebar-link"><i class="fas fa-user-graduate"></i> Student</a>
+
+            <!-- Faculty Menu with Submenu -->
+            <a href="faculty.aspx" class="sidebar-link"><i class="fas fa-chalkboard-teacher"></i> Faculty</a>
+
+            <!-- Attendance Link -->
+            <a href="attendance.aspx" class="sidebar-link"><i class="fas fa-calendar-check"></i> Attendance</a>
+
+            <a href="Holiday.aspx" class="sidebar-link"><i class="fas fa-calendar-day"></i> Holiday</a>
+
+            <!-- Course Sidebar with Dropdown -->
+            <a href="javascript:void(0);" class="sidebar-link" onclick="toggleDropdown()"><i class="fas fa-book"></i> Course <i class="fas fa-caret-down"></i></a>
+            
+            <!-- Dropdown Content -->
+            <div id="courseDropdown" class="dropdown-content">
+                <!-- Direct links to BBA, BCOM, BCA pages -->
+                <a href="BBA.aspx">BBA</a>
+                <a href="BCOM.aspx">BCOM</a>
+                <a href="BCA.aspx">BCA</a>
+            </div>
+
+            <a href="Logout.aspx" class="sidebar-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+
+        <!-- Main content area -->
+        <div class="content">
+            <!-- Card Section -->
+            <div class="cards">
+                <div class="card">
+                    <i class="fas fa-utensils"></i>
+                    <a href="Canteen.aspx"><h3>Canteen</h3></a> <!-- Card title with same color -->
+                </div>
+                <div class="card">
+                    <i class="fas fa-building"></i>
+                    <a href="facility.aspx"><h3>Facility</h3></a> <!-- Card title with same color -->
+                </div>
+                <div class="card">
+                    <i class="fas fa-book"></i>
+                    <a href="syllabus.aspx"><h3>Syllabus</h3></a> <!-- Card title with same color -->
+                </div>
+            </div>
+
+            <!-- Page-specific content will be added here -->
+            <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+    </form>    
+</body>
+</html>

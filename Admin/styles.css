@@ -1,0 +1,168 @@
+﻿/* General body styling */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: block; /* Changed to block for CSS 2.1 compatibility */
+    height: 100%; /* Adjusted to fit CSS 2.1 */
+}
+
+/* Sidebar styling - Purple */
+.sidebar {
+    width: 250px;
+    background: #3C1053; /* Use solid color without alpha for CSS 2.1 */
+    color: white;
+    position: fixed;
+    padding-top: 20px;
+    border: 2px solid #ccc; /* Border effect instead of box-shadow */
+    text-align: left;
+    display: block; /* Changed to block for CSS 2.1 compatibility */
+    height: 100%; /* Full height */
+    overflow: auto; /* Replace overflow-y with overflow to enable scrolling */
+    padding-bottom: 20px; /* Optional: Adds some space at the bottom */
+}
+
+/* Sidebar Logo Styling */
+.sidebar img {
+    width: 100px;
+    margin-top: -10px;
+    margin-bottom: 20px;
+}
+
+/* Admin title styling */
+.sidebar p {
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* Sidebar link styling */
+.sidebar-link {
+    display: block;
+    padding: 12px 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    margin-bottom: 15px;
+    width: 80%;
+    text-align: left;
+}
+
+/* Hover effect for links */
+.sidebar-link:hover {
+    background-color: #5E1D77; /* Soft purple on hover */
+}
+
+/* Sidebar dropdown button */
+.dropdown-btn {
+    display: block;
+    padding: 12px 20px;
+    color: white;
+    font-size: 18px;
+    width: 80%;
+    text-align: left;
+    cursor: pointer;
+    background-color: #3C1053; /* Use solid color without alpha */
+    border: none;
+}
+
+/* Hover effect for dropdown button */
+.dropdown-btn:hover {
+    background-color: #5E1D77; /* Soft purple on hover */
+}
+
+/* Dropdown content */
+.dropdown-content {
+    display: none;
+    background-color: #5E1D77; /* Purple background for dropdown */
+    position: relative; /* Ensure it aligns within the sidebar */
+    min-width: 100%;
+    /* Remove box-shadow for CSS 2.1 compatibility */
+    z-index: 1;
+}
+
+/* Display dropdown when toggled */
+.show {
+    display: block;
+}
+
+/* Dropdown links */
+.dropdown-content a {
+    color: white;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+/* Hover effect for dropdown links */
+.dropdown-content a:hover {
+    background-color: #742A6A; /* Darker purple when hovered */
+}
+
+/* Main content area */
+.content {
+    margin-left: 250px;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+
+/* Content inside the pages */
+.content h1 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Card container */
+.cards {
+    margin-top: -10px;
+    display: block;
+    text-align: left; /* Position the cards to the left */
+    padding-left: 20px; /* Adds some space between the left edge of the container and the cards */
+}
+
+/* Individual Card Styling - Pink Lady */
+.card {
+    background: #EDC2D8; /* Pink Lady background (without alpha) */
+    color: white;
+    width: 160px; /* Increased card width for a better look */
+    height: 160px; /* Increased card height for balance */
+    border: 1px solid #ddd;
+    display: inline-block; /* Ensures cards stay next to each other */
+    text-align: center;
+    padding: 10px;
+    margin-left: 40px; /* Adds space between cards */
+}
+
+/* Icon styling */
+.card i {
+    font-size: 40px;
+    margin-bottom: 10px;
+    background-color: #2c3e50; /* Space color (dark grayish blue) */
+    padding: 20px;
+    border: 2px solid #ccc; /* Border instead of box-shadow */
+}
+
+/* Card hover animation without box-shadow */
+.card:hover {
+    background-color: #D9A0C0; /* Slightly darker shade of Pink Lady */
+}
+
+/* Card text styling */
+.card h3 {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .cards {
+        display: block;
+        text-align: center; /* Centers the cards for smaller screens */
+    }
+    .card {
+        margin-bottom: 20px;
+    }
+}

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head id="Head1" runat="server">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>College Management System</title>
+    <!-- Font Awesome CDN -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+    
+    <style type="text/css">
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            min-height: 100%;
+            padding-bottom: 60px; /* Space for footer */
+        }
+
+        /* Header Section */
+        #header {
+            background-color: #5E1D77; /* Soft purple */
+            color: white;
+            padding: 40px 40px; /* Increased padding for a larger header */
+            text-align: center; /* Centering the text in the header */
+            font-size: 24px; /* Increased font size */
+            position: relative; /* To allow absolute positioning of logo */
+            height: 120px; /* Increased height for a larger header */
+        }
+
+        /* Animated Title */
+        #header h1 {
+            margin: 0; /* Remove margin from title */
+            font-size: 36px; /* Medium font size for title */
+            color: black; /* Set color to black for the heading */
+            font-weight: bold; /* Bold text */
+            animation: fadeInText 2s ease-in-out infinite; /* Apply continuous animation */
+        }
+
+        /* Animation for the Header Text */
+        @keyframes fadeInText {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px); /* Start from above */
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(0); /* Normal position */
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(50px); /* Move down */
+            }
+        }
+
+        /* Logo on the left side */
+        #header .logo {
+            width: 180px; /* Adjust size of the logo */
+            height: auto;
+            position: absolute; /* Position it at the left */
+            left: 20px;
+            top: 50%; /* Center it vertically */
+            transform: translateY(-50%); /* Adjust for perfect vertical centering */
+        }
+
+        /* Centering navigation links */
+        #header .nav-links {
+            margin-top: 20px;
+            display: flex; /* Display links in a horizontal line */
+            justify-content: center; /* Center links horizontally */
+            gap: 40px; /* Space between the links */
+            align-items: center; /* Align items vertically centered */
+            opacity: 0; /* Initially hidden */
+            animation: fadeInLinks 2s ease-in-out 1s forwards, linkAnimation 2s ease-in-out infinite; /* Continuous link animation */
+        }
+
+        /* Animation for the Navigation Links */
+        @keyframes fadeInLinks {
+            0% {
+                opacity: 0;
+                transform: translateX(-50px); /* Start from left */
+            }
+            50% {
+                opacity: 1;
+                transform: translateX(0); /* Normal position */
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(50px); /* Move to right */
+            }
+        }
+
+        #header a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 28px; /* Increased font size for links */
+            display: flex; /* Ensures icon and text are aligned */
+            align-items: center; /* Vertically align text and icon */
+            opacity: 0; /* Initially hidden */
+            animation: linkAnimation 2s ease-in-out forwards infinite; /* Continuous link animation */
+        }
+
+        /* Animation for each link (fade-in and move) */
+        @keyframes linkAnimation {
+            0% {
+                transform: translateX(-50px); /* Start from left */
+                opacity: 0; /* Start with no visibility */
+            }
+            20% {
+                transform: translateX(0); /* Move link to its normal position */
+                opacity: 1; /* Link becomes visible */
+            }
+            60% {
+                transform: translateX(50px); /* Move link to the right */
+                opacity: 0.5; /* Link fades out slightly */
+            }
+            100% {
+                transform: translateX(0); /* End at original position */
+                opacity: 1; /* Fully visible */
+            }
+        }
+
+        #header a:hover {
+            text-decoration: underline;
+        }
+
+        /* Add icon spacing */
+        #header a i {
+            margin-right: 5px; /* Space between icon and text */
+        }
+
+        /* Dropdown Style */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #5E1D77; /* Soft purple */
+            min-width: 160px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            display: block;
+            font-size: 24px; /* Increased font size for dropdown items */
+            text-decoration: none; /* Remove underline from links */
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ddd;
+            color: black; /* Change text color on hover */
+        }
+
+        /* Footer Section */
+        #footer {
+            background-color: #5E1D77; /* Soft purple */
+            color: white;
+            text-align: center;
+            padding: 10px 20px;
+            position: relative;
+            width: 100%;
+            margin-top: auto; /* Ensures footer stays at the bottom */
+        }
+
+        .footer-content {
+            font-size: 14px; /* Reduced font size */
+            margin-top: 10px;
+        }
+
+        .footer-content a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .footer-content a:hover {
+            color: #ff0000;
+        }
+
+        .footer-icons i {
+            color: #1E90FF; /* Phone icon in Blue */
+            margin: 0 10px;
+            font-size: 20px; /* Reduced size */
+        }
+
+        .footer-icons a:hover i {
+            color: #ff0000; /* Hover effect for icons */
+        }
+
+        /* Content section */
+        .content {
+            padding: 20px;
+            margin-top: 40px;
+            flex-grow: 1; /* Ensures content takes available space */
+        }
+
+        /* Input field styling */
+        input[type="text"], input[type="password"], input[type="email"] {
+            background-color: pink;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin: 10px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Links styling */
+        a {
+            color: white;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #ff0000;
+        }
+
+        /* Custom icon colors */
+        .academics-link i {
+            color: red; /* Academics icon color */
+        }
+
+        .admission-link i {
+            color: aqua; /* Admission icon color */
+        }
+
+        .details-link i {
+            color: yellow; /* Details icon color */
+        }
+
+        .login-link i, .register-link i {
+            color: green; /* Login and Register icon color */
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!-- Header Section -->
+        <div id="header">
+            <!-- Logo on the left side -->
+            <img src="/college/images/mvmlogo.jpg" alt="MVM College Logo" class="logo" />
+            
+            <!-- Title and Navigation Links -->
+            <div class="nav-links">
+                <!-- Academics Dropdown -->
+                <div class="dropdown">
+                    <a href="#" class="academics-link"><i class="fas fa-book"></i>Academics</a>
+                    <div class="dropdown-content">
+                        <a href="BBA.aspx"><i class="fas fa-chalkboard-teacher"></i> Management</a>
+                        <a href="BCA.aspx"><i class="fas fa-laptop-code"></i> IT</a>
+                        <a href="BCOM.aspx"><i class="fas fa-calculator"></i> Account</a>
+                    </div>
+                </div>
+                
+                <!-- Admission Dropdown -->
+                <div class="dropdown">
+                    <a href="#" class="admission-link"><i class="fas fa-user-graduate"></i>Admission</a>
+                    <div class="dropdown-content">
+                        <div>Offline Admission</div>
+                        <div><a href="online.aspx">Online Admission</a></div>
+                    </div>
+                </div>
+                
+                <!-- Details Link with Icon -->
+                <a href="details.aspx" class="details-link"><i class="fas fa-info-circle"></i>Details</a>
+                
+                <!-- Login Link with Icon -->
+                <a href="login.aspx" class="login-link"><i class="fas fa-sign-in-alt"></i>Login</a>
+                
+                <!-- Register Link with Icon -->
+                <a href="register.aspx" class="register-link"><i class="fas fa-user-plus"></i>Register</a>
+            </div>
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="content">
+            <!-- Main content inserted here from content pages -->
+            <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+                <!-- Content will be inserted here -->
+            </asp:ContentPlaceHolder>
+        </div>
+        
+        <!-- Footer Section -->
+        <div id="footer">
+            <p>With the blessings of Pujya Shree Jalarambapa and Sadguru Shree Ranchhodasjibapu...</p>
+            <div class="footer-content">
+                <h3>GET IN TOUCH</h3>
+                <div class="footer-icons">
+                    <a href="#"><i class="fas fa-phone"></i>0281 2459021 / 2490939</a>
+                    <a href="#"><i class="fab fa-whatsapp"></i>+91 9313103837 (WhatsApp)</a>
+                    <a href="#"><i class="fas fa-envelope"></i>mvmcollegerajkot@gmail.com</a>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
